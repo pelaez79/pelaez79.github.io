@@ -3,6 +3,6 @@
       "target": {
         "namespace": "android_app",
         "package_name": "com.pelaeznutrition.handful",
-        "sha256_cert_fingerprints": ["D7:2B:7D:55:E5:65:12:7E:83:A1:61:75:92:23:81:B3:A6:14:F0:3C:37:CF:3A:55:9B:35:98:35:16:19:74:C5"]
+        "sha256_cert_fingerprints": ["D7:2B:7D:55:E5:65:12:7E:83:A1:61:75:92:23:81:B3:A6:14:F0:3C:37:CF:3A:55:9B:35:98:35:16:19:74:C5", "51:4A:E2:BC:AA:E9:34:44:8B:DC:AC:ED:B0:E1:4B:90:8E:32:F2:DA:05:1D:B0:5D:51:AA:45:1E:D4:E4:C1:EE"]
       }
     }]
