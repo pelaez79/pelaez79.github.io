@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.pelaeznutrition.handful",
+        "sha256_cert_fingerprints": ["D7:2B:7D:55:E5:65:12:7E:83:A1:61:75:92:23:81:B3:A6:14:F0:3C:37:CF:3A:55:9B:35:98:35:16:19:74:C5"]
+      }
+    }]
