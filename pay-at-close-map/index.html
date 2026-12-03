@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Pay-at-Close Map — Every company's real fee, published or not</title>
+<meta name="description" content="A free map of every pay-at-close lead company for real estate agents — with the fee each one actually charges, including the ones that won't publish it. Plus a free lead tracker. No Zillow, no monthly fee, no invite-only.">
+<style>
+  :root{
+    --ink:#14202a; --ink2:#44586a; --bg:#f6f4ef; --card:#ffffff;
+    --accent:#0e5a6b; --accent-d:#093f4c; --gold:#c9a227; --line:#e3ded2;
+    --soft:#edf3f4; --warn:#fdf6e0;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:Georgia,'Times New Roman',serif; background:var(--bg); color:var(--ink); line-height:1.55;}
+  .wrap{max-width:920px; margin:0 auto; padding:0 20px;}
+  header{padding:28px 0 6px; text-align:center;}
+  .brand{font-family:Helvetica,Arial,sans-serif; letter-spacing:.28em; font-size:12px; color:var(--ink2); text-transform:uppercase;}
+  .brand b{color:var(--accent);}
+  h1{font-size:40px; line-height:1.14; margin:14px 0 10px;}
+  h1 .hl{color:var(--accent);}
+  .sub{font-size:19px; color:var(--ink2); max-width:680px; margin:0 auto;}
+  .cta-row{margin:26px 0 8px; text-align:center;}
+  .btn{display:inline-block; background:var(--accent); color:#fff; font-family:Helvetica,Arial,sans-serif;
+       font-size:17px; font-weight:bold; padding:15px 34px; border-radius:8px; text-decoration:none; border:none; cursor:pointer;}
+  .btn:hover{background:var(--accent-d);}
+  .btn.secondary{background:#fff; color:var(--accent); border:2px solid var(--accent);}
+  .btn.secondary:hover{background:var(--soft);}
+  .micro{font-family:Helvetica,Arial,sans-serif; font-size:13px; color:var(--ink2); margin-top:10px;}
+  section{padding:34px 0 6px;}
+  h2{font-size:27px; margin-bottom:6px;}
+  .lede{color:var(--ink2); margin-bottom:18px; max-width:720px;}
+  .honest{background:var(--warn); border:1px solid var(--gold); border-radius:10px; padding:18px 22px; font-size:15.5px;}
+  .honest b{color:#7a5b00;}
+  .tblwrap{overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:var(--card);}
+  table{border-collapse:collapse; width:100%; min-width:760px; font-size:14.5px;}
+  th{font-family:Helvetica,Arial,sans-serif; font-size:12px; letter-spacing:.07em; text-transform:uppercase; text-align:left;
+     background:var(--soft); color:var(--ink); padding:11px 12px; border-bottom:2px solid var(--line);}
+  td{padding:12px; border-bottom:1px solid var(--line); vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  td.co{font-weight:bold; white-space:nowrap;}
+  .fee{font-family:Helvetica,Arial,sans-serif; font-weight:bold; font-size:15.5px;}
+  .tag{display:inline-block; font-family:Helvetica,Arial,sans-serif; font-size:11px; font-weight:bold; letter-spacing:.04em;
+       padding:2px 8px; border-radius:20px; margin-top:5px;}
+  .tag.pub{background:#e2f2e4; color:#1e6b2e; border:1px solid #9fd3a8;}
+  .tag.rep{background:#fdf0d3; color:#7a5b00; border:1px solid var(--gold);}
+  .tag.not{background:#f6e3e3; color:#8c2f2f; border:1px solid #dfa3a3;}
+  .src{font-size:12.5px; color:var(--ink2); margin-top:4px;}
+  .note{font-size:13.5px; color:var(--ink2);}
+  .dl{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media (max-width:640px){ .dl{grid-template-columns:1fr;} h1{font-size:31px;} }
+  .card{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px 20px;}
+  .card h3{font-size:19px; margin-bottom:6px;}
+  .card p{font-size:15.5px; color:var(--ink2); margin-bottom:14px;}
+  form{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:24px;}
+  label{font-family:Helvetica,Arial,sans-serif; font-size:13.5px; font-weight:bold; display:block; margin:14px 0 5px;}
+  label:first-child{margin-top:0;}
+  input, select{width:100%; padding:12px; font-size:16px; border:1px solid #c9c2b2; border-radius:7px; font-family:Helvetica,Arial,sans-serif; background:#fff;}
+  .hidden{display:none;}
+  .ok-box{background:var(--soft); border:1px solid var(--accent); border-radius:12px; padding:26px; text-align:center;}
+  .err{color:#a33; font-family:Helvetica,Arial,sans-serif; font-size:14px; margin-top:10px;}
+  ul.get{list-style:none;}
+  ul.get li{padding:9px 0 9px 30px; position:relative; border-top:1px solid var(--line); font-size:16.5px;}
+  ul.get li:first-child{border-top:none;}
+  ul.get li::before{content:"✓"; position:absolute; left:2px; color:var(--accent); font-weight:bold;}
+  .es-box{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px 22px; font-size:15.5px;}
+  footer{padding:38px 0 30px; text-align:center; color:var(--ink2); font-size:14px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">Mompe House presents</div>
+    <h1>The Pay-at-Close Map<br><span class="hl">Every company's fee — including the ones that won't publish it</span></h1>
+    <p class="sub">Zillow cut you off and the "alternatives" won't tell you what they charge until you're at checkout. We read the fine print of every pay-at-close company so you don't have to. <b>Free map + free lead tracker.</b></p>
+    <div class="cta-row">
+      <a class="btn" href="#get">Get the free map + tracker</a>
+      <div class="micro">No Zillow · No monthly fee · No invite-only · No card, ever</div>
+    </div>
+  </header>
+
+  <section>
+    <div class="honest">
+      <b>Straight talk about who made this and why:</b> we're a small Miami team (Mompe House) <b>validating</b> a Florida seller-lead service that would work pay-at-close, with its fee published up front. It does not exist yet. This map is a free resource we built while researching the market — every fee below is labeled with how we know it. We are <b>not a brokerage</b>, we don't sell referrals, and there's nothing to buy on this page. If the service ever launches, the agents on this list hear about it first — that's the whole deal.
+    </div>
+  </section>
+
+  <section>
+    <h2>The map: who charges what</h2>
+    <p class="lede">Fees are a % of the agent-side commission, paid at closing, unless noted. Every figure carries its evidence label — because the difference between "published" and "rumored" is exactly the problem with this market. Researched December 2026.</p>
+    <div class="tblwrap">
+    <table>
+      <tr>
+        <th>Company</th><th>Fee at closing</th><th>Who pays &amp; when</th><th>Exclusivity / zone</th><th>Contract fine print</th><th>Lead type</th>
+      </tr>
+      <tr>
+        <td class="co">UpNest<br><span class="note">(Realtor.com / Move)</span></td>
+        <td><span class="fee">30% seller · 30% buyer</span><br><span class="tag pub">Published by the company</span><div class="src">Source: UpNest Help Center, Referral FAQ — % of gross commission, before your broker split.</div></td>
+        <td>Agent, at closing. No close, no fee.</td>
+        <td>None — the consumer gets 3–5 agent proposals and picks. You compete in writing, including on your commission.</td>
+        <td>No upfront or monthly fee. <b>24-month tail:</b> if the same client closes again within 24 months, the 30% applies again.</td>
+        <td>Buyer + seller (portal demand)</td>
+      </tr>
+      <tr>
+        <td class="co">HomeLight</td>
+        <td><span class="fee">30% or 33% — standard is 33%</span><br><span class="tag pub">Published by the company</span><div class="src">Source: HomeLight Help Center — % of the agent-side gross commission, per your signed agreement.</div></td>
+        <td>Broker to broker, at closing. Late invoices accrue 3% every 30 days.</td>
+        <td>None — matching by performance (history, reviews, past referral results).</td>
+        <td>Signed referral agreement required. <b>3-year tail</b> — the longest on this map: any closing with that client within 3 years pays the fee.</td>
+        <td>Buyer + seller (company says verified before delivery)</td>
+      </tr>
+      <tr>
+        <td class="co">Dvorac</td>
+        <td><span class="fee">25% flat</span><br><span class="tag rep">Reported by agents — NOT published</span><div class="src">Agents who pay it report 25% of the side commission in multiple independent threads (Oct–Dec 2026). Dvorac's own billing terms name no % — it's set in your signed agreement/checkout.</div></td>
+        <td>Agent (via brokerage), only after a closing attributed to a Dvorac introduction.</td>
+        <td>ZIP-exclusive per its marketing — one agent per ZIP (terms only guarantee exclusivity if it's in your written agreement).</td>
+        <td><b>Not purely pay-at-close:</b> billing terms also describe a one-time upfront fee <i>or</i> a subscription (amount not published). Strict duties to keep lead statuses updated and report contracts/closings. Agents report a move toward invite-only with higher fees for new ZIPs — the company hasn't published that.</td>
+        <td>Buyer + seller ("luxury" positioning)</td>
+      </tr>
+      <tr>
+        <td class="co">Clever Real Estate</td>
+        <td><span class="fee">Fee not published</span><br><span class="tag not">Revealed only at signup / agreement</span><div class="src">Clever publishes the seller's side: a pre-negotiated 1.5% listing commission (min $3,000) that you agree to. Its own referral fee comes out of that. Press reports put it at 25–35% — the company does not publish the number.</div></td>
+        <td>Agent partner, out of the already-discounted 1.5% listing commission, at closing.</td>
+        <td>None — consumer is matched with 2–3 agents.</td>
+        <td>You contractually accept the discounted listing rate to stay in the network. <b>2-year tail</b> on the broker agreement.</td>
+        <td>Seller first, plus buyers (cash-back in eligible markets)</td>
+      </tr>
+      <tr>
+        <td class="co">Ideal Agent</td>
+        <td><span class="fee">Fee not published</span><br><span class="tag not">Revealed only at signup / agreement</span><div class="src">Secondary sources most often report 25%, charged on top of a pre-negotiated 2% listing commission you accept up front; one internal brokerage document says 35%. The company publishes neither.</div></td>
+        <td>Your broker, deducted from your commission at closing.</td>
+        <td>No territory — but the consumer is matched with one agent at a time.</td>
+        <td>The pre-negotiated 2% listing commission is the condition of the network. No monthly fee reported.</td>
+        <td>Buyer + seller. Florida-based (Tampa).</td>
+      </tr>
+      <tr>
+        <td class="co">MREAReferrals</td>
+        <td><span class="fee">Fee not published</span><br><span class="tag not">Revealed only at checkout</span><div class="src">Its billing terms confirm a % of your commission based on the home's sale price — the same table for all three territory sizes — shown only at checkout. The actual % is not public anywhere we could find.</div></td>
+        <td>Agent, after a qualified closing attributed to MREA.</td>
+        <td>The strongest on paper: fully exclusive ZIP territories, no scheduled expiration while you're a partner.</td>
+        <td><b>One-time territory fee</b> (onboarding, market setup, campaigns — amount not published) + the closing fee. Duties to report statuses, contracts and closings with documentation.</td>
+        <td>Buyer + seller (their campaigns)</td>
+      </tr>
+      <tr>
+        <td class="co">Sector references</td>
+        <td colspan="5"><span class="note"><b>OpCity / ReadyConnect</b> (Realtor.com): 30–35% — seller side reported at a flat 40% in broker tables; partly published on realtor.com/pro. <b>Agent Pronto:</b> 25–35% total, reported in broker documents, with a 2-year tail. <b>Zillow Preferred</b> — the one agents are leaving: 15–40% by market (seller side reported at 40%), invite-only, with performance metrics and expulsion. <b>The pattern:</b> the real market standard is 25–35% of the side commission, broker to broker, at closing — with 2–3 year tails almost nobody reads. Only two companies on this map publish their number. That's the transparency gap this page exists to close.</span></td>
+      </tr>
+    </table>
+    </div>
+    <p class="note" style="margin-top:10px;">Labels: <b>Published by the company</b> = the figure appears in the company's own Help Center/terms. <b>Reported</b> = multiple independent agents or sector press report it; the company does not publish it. <b>Not published</b> = the company reveals it only during signup/checkout. If a company corrects a figure with a public source, we'll update the map and note the change.</p>
+  </section>
+
+  <section>
+    <h2>Free downloads</h2>
+    <div class="dl">
+      <div class="card">
+        <h3>📋 The map (spreadsheet)</h3>
+        <p>The full table above as a CSV — every company, fee, evidence label, exclusivity, tail and lead type. Keep it, share it, check it before you sign anything.</p>
+        <a class="btn secondary" href="pay-at-close-map.csv" download>Download the map (.csv)</a>
+      </div>
+      <div class="card">
+        <h3>📈 The lead tracker</h3>
+        <p>The tracker agents kept asking for in the groups: one row per lead — company, date, contact, status, closing, fee actually paid. See which company really earns its %.</p>
+        <a class="btn secondary" href="lead-tracker.csv" download>Download the tracker (.csv)</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why we're building the list</h2>
+    <ul class="get">
+      <li>The service we're validating: <b>Florida seller leads</b> (listings — the side that converts), sourced from public records, not bought portal traffic</li>
+      <li><b>Pay at close only</b> — with the fee published on this page the day it exists, not at checkout</li>
+      <li><b>One agent per zone</b>, no invite-only games, no performance-metrics expulsion</li>
+      <li>Bilingual team (English/Español) — Hispanic agents are the most underserved by every network on this map</li>
+    </ul>
+  </section>
+
+  <section id="get">
+    <h2>Get the map + tracker, and a seat on the list</h2>
+    <p class="lede">Leave your name and email and we'll send the map and tracker files (they're also downloadable above — no hostage-taking). You're also joining the interest list for the Florida seller-lead validation: if it launches, this list hears first. If it doesn't, you keep the map and we never email you again.</p>
+
+    <form id="form-sonda">
+      <label for="nombre">Full name</label>
+      <input id="nombre" name="nombre" type="text" required autocomplete="name">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required autocomplete="email">
+      <label for="zip">Your main ZIP code</label>
+      <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" required>
+      <label for="focus">Do you mostly represent sellers, buyers, or both?</label>
+      <select id="focus" name="focus" required>
+        <option value="">Choose one…</option>
+        <option value="Sellers (listings)">Sellers (listings)</option>
+        <option value="Buyers">Buyers</option>
+        <option value="Both">Both</option>
+      </select>
+      <div style="margin-top:20px; text-align:center;">
+        <button class="btn" type="submit" id="btn-sonda">Send me the map + put me on the list</button>
+        <div class="micro">Free. No card, no payment link, nothing to buy.</div>
+      </div>
+      <div class="err hidden" id="err-sonda">Something went wrong sending that. Please try again in a moment.</div>
+    </form>
+
+    <div class="ok-box hidden" id="vista-confirmar">
+      <h2 style="margin-bottom:8px;">One last tap — confirm your email</h2>
+      <p style="color:var(--ink2); max-width:520px; margin:0 auto 18px;">So we know the email is really yours, confirm. Only confirmed emails count on the list.</p>
+      <button class="btn" id="btn-confirmar" type="button">Confirm my spot on the list</button>
+      <div class="err hidden" id="err-confirmar">Something went wrong confirming. Please try again in a moment.</div>
+    </div>
+
+    <div class="ok-box hidden" id="vista-confirmado">
+      <h2 style="margin-bottom:8px;">You're on the list ✓</h2>
+      <p style="color:var(--ink2); max-width:520px; margin:0 auto;">The map and tracker are yours — the download buttons above stay live. If the Florida seller-lead service launches, you'll hear about it here first, with the fee published up front. If it doesn't launch, this list closes quietly and your email goes nowhere else.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="es-box">
+      <b>¿Prefieres español?</b> Somos un equipo bilingüe de Miami. El mapa es el mismo y el formulario de arriba funciona igual para ti: déjanos tu nombre, email y ZIP, y te atendemos en español. La versión corta: casi ninguna empresa pay-at-close publica su fee — UpNest cobra 30% y HomeLight 30–33% (publicados); el 25% de Dvorac lo reportan los agentes, la empresa no lo publica; Clever, Ideal Agent y MREAReferrals solo revelan su fee al registrarte. Estamos validando un servicio de leads de <b>vendedores</b> en Florida, pay-at-close y con el fee publicado desde el primer día.
+    </div>
+  </section>
+
+  <footer>
+    Mompe House · Miami, Florida · The Pay-at-Close Map — a free informational resource, December 2026<br>
+    Informational only: not a brokerage, not a referral service, no representation offered. Fees researched from company Help Centers, published terms and independent agent reports, December 2026 — companies' terms change; verify before signing.
+  </footer>
+
+</div>
+<script>
+  var ENDPOINT = "https://formsubmit.co/ajax/pelaezcourier@gmail.com";
+  var datos = {};
+  function enviar(payload){
+    return fetch(ENDPOINT, {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify(payload)
+    }).then(function(r){ if(!r.ok) throw new Error("send failed"); return r.json(); });
+  }
+  document.getElementById("form-sonda").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    datos = {
+      nombre: document.getElementById("nombre").value.trim(),
+      email: document.getElementById("email").value.trim(),
+      zip: document.getElementById("zip").value.trim(),
+      focus: document.getElementById("focus").value
+    };
+    var b = document.getElementById("btn-sonda");
+    b.disabled = true; b.textContent = "Sending… one moment";
+    enviar({
+      _subject: "PAYCLOSE MAP",
+      nombre: datos.nombre, email: datos.email, zip: datos.zip, focus: datos.focus,
+      origen: "landing pay-at-close-map"
+    }).then(function(){
+      document.getElementById("form-sonda").classList.add("hidden");
+      document.getElementById("vista-confirmar").classList.remove("hidden");
+      document.getElementById("vista-confirmar").scrollIntoView({behavior:"smooth"});
+    }).catch(function(){
+      b.disabled = false; b.textContent = "Send me the map + put me on the list";
+      document.getElementById("err-sonda").classList.remove("hidden");
+    });
+  });
+  document.getElementById("btn-confirmar").addEventListener("click", function(){
+    var bc = document.getElementById("btn-confirmar");
+    bc.disabled = true; bc.textContent = "Confirming… one moment";
+    enviar({
+      _subject: "PAYCLOSE CONFIRMACION",
+      nombre: datos.nombre, email: datos.email, zip: datos.zip, focus: datos.focus,
+      origen: "landing pay-at-close-map"
+    }).then(function(){
+      document.getElementById("vista-confirmar").classList.add("hidden");
+      document.getElementById("vista-confirmado").classList.remove("hidden");
+      document.getElementById("vista-confirmado").scrollIntoView({behavior:"smooth"});
+    }).catch(function(){
+      bc.disabled = false; bc.textContent = "Confirm my spot on the list";
+      document.getElementById("err-confirmar").classList.remove("hidden");
+    });
+  });
+</script>
+</body>
+</html>
